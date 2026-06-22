@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mis-design"
+version = "0.1.0"
+description = "Interactive CLI for Minimal Interface Sequence (MIS) design from PDB structures"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "rich>=13.0",
+    "biopython>=1.82",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "py3Dmol>=2.0",
+    "requests>=2.28",
+    "pandas>=2.0",
+    "pyyaml>=6.0",
+    "tqdm>=4.60",
+]
+
+[project.optional-dependencies]
+rfdiffusion = [
+    "torch>=2.0",
+    "dgl>=1.1",
+    "e3nn>=0.5",
+    "colabfold[alphafold]",
+]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.1",
+]
+
+[project.scripts]
+mis-design = "mis_design.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
